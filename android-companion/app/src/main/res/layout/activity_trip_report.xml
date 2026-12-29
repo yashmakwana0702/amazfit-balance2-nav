@@ -167,7 +167,7 @@
                     android:id="@+id/tvReportTitle"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:text="Touring Puncak Bromo"
+                    android:text="Mount Bromo Tour"
                     android:textColor="#FFFFFF"
                     android:textSize="19sp"
                     android:textStyle="bold"
@@ -179,7 +179,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="2dp"
-                    android:text="Motor • 18.4 km • Selesai"
+                    android:text="Motorbike • 18.4 km • Finished"
                     android:textColor="#94A3B8"
                     android:textSize="12sp" />
             </LinearLayout>
@@ -190,7 +190,7 @@
                 android:layout_height="32dp"
                 android:paddingHorizontal="10dp"
                 android:gravity="center"
-                android:text="✏️ Ubah"
+                android:text="✏️ Rename"
                 android:textColor="#CBD5E1"
                 android:textSize="11sp"
                 android:background="@drawable/bg_pill_dark" />
@@ -209,7 +209,7 @@
                 android:layout_height="34dp"
                 android:layout_weight="1"
                 android:gravity="center"
-                android:text="📈 Interaktif"
+                android:text="📈 Interactive"
                 android:textColor="#FFFFFF"
                 android:textSize="12sp"
                 android:textStyle="bold"
@@ -235,7 +235,7 @@
                 android:layout_weight="1"
                 android:layout_marginStart="8dp"
                 android:gravity="center"
-                android:text="🏆 Badge"
+                android:text="🏆 Badges"
                 android:textColor="#94A3B8"
                 android:textSize="12sp"
                 android:textStyle="bold"
@@ -284,7 +284,7 @@
                             <TextView
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:text="JARAK"
+                                android:text="DISTANCE"
                                 android:textColor="#94A3B8"
                                 android:textSize="10sp"
                                 android:textStyle="bold" />
@@ -312,7 +312,7 @@
                             <TextView
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:text="ELEVASI NANJAK"
+                                android:text="ELEVATION GAIN"
                                 android:textColor="#94A3B8"
                                 android:textSize="10sp"
                                 android:textStyle="bold" />
@@ -346,7 +346,7 @@
                             <TextView
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:text="DURASI (GERAK)"
+                                android:text="MOVING TIME"
                                 android:textColor="#94A3B8"
                                 android:textSize="10sp"
                                 android:textStyle="bold" />
@@ -374,7 +374,7 @@
                             <TextView
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:text="KECEPATAN MAKS"
+                                android:text="TOP SPEED"
                                 android:textColor="#94A3B8"
                                 android:textSize="10sp"
                                 android:textStyle="bold" />
@@ -384,7 +384,7 @@
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:layout_marginTop="2dp"
-                                android:text="68 km/j"
+                                android:text="68 km/h"
                                 android:textColor="#00E5FF"
                                 android:textSize="16sp"
                                 android:textStyle="bold" />
@@ -423,7 +423,7 @@
                 android:layout_height="46dp"
                 android:layout_weight="1"
                 android:gravity="center"
-                android:text="✨ Studio Share 3D"
+                android:text="✨ 3D Share Studio"
                 android:textColor="#FFFFFF"
                 android:textSize="14sp"
                 android:textStyle="bold"

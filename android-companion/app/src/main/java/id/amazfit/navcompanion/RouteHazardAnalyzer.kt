@@ -64,8 +64,8 @@ object RouteHazardAnalyzer {
                                 type = HazardType.EXTREME_DESCENT,
                                 distanceM = dM,
                                 severityValue = pctInt,
-                                shortTitle = "⚠️ Turunan Ekstrem -${pctInt}% (${dM}m)",
-                                speechText = "Perhatian, $dM meter lagi turunan ekstrem $pctInt persen, jaga rem dan gunakan gigi rendah"
+                                shortTitle = "⚠️ Steep Descent -${pctInt}% (${dM}m)",
+                                speechText = "Caution, steep $pctInt percent descent in $dM metres. Watch your brakes and use a low gear"
                             )
                             break
                         } else if (gradePct >= 11.0 && bestSlopeHazard == null) {
@@ -75,8 +75,8 @@ object RouteHazardAnalyzer {
                                 type = HazardType.STEEP_CLIMB,
                                 distanceM = dM,
                                 severityValue = pctInt,
-                                shortTitle = "⛰️ Tanjakan Curam +${pctInt}% (${dM}m)",
-                                speechText = "Hati-hati, $dM meter lagi tanjakan curam $pctInt persen"
+                                shortTitle = "⛰️ Steep Climb +${pctInt}% (${dM}m)",
+                                speechText = "Caution, steep $pctInt percent climb in $dM metres"
                             )
                         }
                     }
@@ -117,11 +117,11 @@ object RouteHazardAnalyzer {
                     isRight -> HazardType.SHARP_RIGHT
                     else -> HazardType.SHARP_LEFT
                 }
-                val dirWord = if (isRight) "kanan" else "kiri"
-                val title = if (isHairpin) "⚠️ Tikungan Patah ${dirWord.replaceFirstChar { it.uppercase() }} (${dM}m)"
-                else "⚠️ Tikungan Tajam ${dirWord.replaceFirstChar { it.uppercase() }} (${dM}m)"
-                val speech = if (isHairpin) "Hati-hati, $dM meter lagi tikungan patah ke $dirWord, pelankan kendaraan"
-                else "Hati-hati, $dM meter lagi tikungan tajam ke $dirWord"
+                val dirWord = if (isRight) "right" else "left"
+                val title = if (isHairpin) "⚠️ Hairpin ${dirWord.replaceFirstChar { it.uppercase() }} (${dM}m)"
+                else "⚠️ Sharp Bend ${dirWord.replaceFirstChar { it.uppercase() }} (${dM}m)"
+                val speech = if (isHairpin) "Caution, hairpin bend to the $dirWord in $dM metres, slow down"
+                else "Caution, sharp bend to the $dirWord in $dM metres"
 
                 bestCurveHazard = RouteHazard(type, dM, degInt, title, speech)
                 break

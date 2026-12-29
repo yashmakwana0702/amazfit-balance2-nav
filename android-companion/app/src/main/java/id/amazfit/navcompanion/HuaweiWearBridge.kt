@@ -27,7 +27,7 @@ object HuaweiWearBridge {
 
     @Volatile private var connectedDevice: Device? = null
     @Volatile private var connectedName: String = ""
-    @Volatile private var lastStatusMessage: String = "Belum terhubung"
+    @Volatile private var lastStatusMessage: String = "Not connected"
     @Volatile private var activeP2pClient: P2pClient? = null
     @Volatile private var receiver: Receiver? = null
     @Volatile private var mapSlot: Int = 0
@@ -53,8 +53,8 @@ object HuaweiWearBridge {
         if (!SavedPlacesManager.isHuaweiEnabled(context)) {
             connectedDevice = null
             connectedName = ""
-            lastStatusMessage = "Nonaktif"
-            onResult?.invoke(false, "Mode Huawei Watch belum diaktifkan")
+            lastStatusMessage = "Off"
+            onResult?.invoke(false, "Huawei Watch mode is not turned on")
             return
         }
 
@@ -66,7 +66,7 @@ object HuaweiWearBridge {
                     if (!hasDevices) {
                         connectedDevice = null
                         connectedName = ""
-                        lastStatusMessage = "Tidak ada jam Huawei terhubung di Huawei Health"
+                        lastStatusMessage = "No Huawei watch connected in Huawei Health"
                         onResult?.invoke(false, lastStatusMessage)
                         return@addOnSuccessListener
                     }
@@ -75,13 +75,13 @@ object HuaweiWearBridge {
                 .addOnFailureListener { e ->
                     connectedDevice = null
                     connectedName = ""
-                    lastStatusMessage = "Huawei Health / Wear Engine belum siap (${e.message ?: "error"})"
+                    lastStatusMessage = "Huawei Health / Wear Engine not ready (${e.message ?: "error"})"
                     onResult?.invoke(false, lastStatusMessage)
                 }
         } catch (t: Throwable) {
             connectedDevice = null
             connectedName = ""
-            lastStatusMessage = "Huawei Wear Engine tidak tersedia (${t.message ?: "HMS"})"
+            lastStatusMessage = "Huawei Wear Engine not available (${t.message ?: "HMS"})"
             onResult?.invoke(false, lastStatusMessage)
         }
     }
@@ -101,14 +101,14 @@ object HuaweiWearBridge {
                             }
 
                             override fun onCancel() {
-                                lastStatusMessage = "Izin Wear Engine ditolak di Huawei Health"
+                                lastStatusMessage = "Wear Engine permission denied in Huawei Health"
                                 onResult?.invoke(false, lastStatusMessage)
                             }
                         }, Permission.DEVICE_MANAGER)
                     }
                 }
                 .addOnFailureListener { e ->
-                    lastStatusMessage = "Gagal cek izin Wear Engine (${e.message ?: "error"})"
+                    lastStatusMessage = "Could not check Wear Engine permission (${e.message ?: "error"})"
                     onResult?.invoke(false, lastStatusMessage)
                 }
         } catch (t: Throwable) {
@@ -125,7 +125,7 @@ object HuaweiWearBridge {
                     if (dev == null) {
                         connectedDevice = null
                         connectedName = ""
-                        lastStatusMessage = "Jam Huawei terpasang tapi tidak terkoneksi Bluetooth"
+                        lastStatusMessage = "Huawei watch is paired but not connected over Bluetooth"
                         onResult?.invoke(false, lastStatusMessage)
                         return@addOnSuccessListener
                     }
@@ -141,10 +141,10 @@ object HuaweiWearBridge {
                         if (code == WearEngineErrorCode.ERROR_CODE_P2P_WATCH_APP_RUNNING ||
                             code == WearEngineErrorCode.ERROR_CODE_P2P_WATCH_APP_NOT_RUNNING
                         ) {
-                            lastStatusMessage = "Terhubung: $connectedName ✓"
+                            lastStatusMessage = "Connected: $connectedName ✓"
                             onResult?.invoke(true, lastStatusMessage)
                         } else {
-                            lastStatusMessage = "Jam $connectedName terhubung (app jam belum terpasang / kode $code)"
+                            lastStatusMessage = "$connectedName connected (watch app not installed / code $code)"
                             onResult?.invoke(true, lastStatusMessage)
                         }
                     }
@@ -152,13 +152,13 @@ object HuaweiWearBridge {
                 .addOnFailureListener { e ->
                     connectedDevice = null
                     connectedName = ""
-                    lastStatusMessage = "Gagal baca perangkat Huawei (${e.message ?: "error"})"
+                    lastStatusMessage = "Could not read Huawei device (${e.message ?: "error"})"
                     onResult?.invoke(false, lastStatusMessage)
                 }
         } catch (t: Throwable) {
             connectedDevice = null
             connectedName = ""
-            lastStatusMessage = "Gagal hubungkan Huawei Watch (${t.message ?: "error"})"
+            lastStatusMessage = "Could not connect Huawei Watch (${t.message ?: "error"})"
             onResult?.invoke(false, lastStatusMessage)
         }
     }
@@ -229,7 +229,7 @@ object HuaweiWearBridge {
                 put("overspeed", fullJson.optBoolean("overspeed", false))
                 put("streetName", fullJson.optString("streetName", "").take(36))
                 put("nextStreet", fullJson.optString("nextStreet", "").take(36))
-                put("vehicle", fullJson.optString("vehicle", "Motor"))
+                put("vehicle", fullJson.optString("vehicle", "Motorbike"))
                 put("arrivalTime", fullJson.optString("arrivalTime", ""))
                 put("zoom", fullJson.optInt("zoom", 16))
                 put("heading", fullJson.optDouble("heading", 0.0).toInt())

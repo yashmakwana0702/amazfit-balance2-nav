@@ -247,7 +247,7 @@ class TripInteractiveChartView @JvmOverloads constructor(
 
             // Compact top scrub pill
             val pillTxt = String.format(
-                "%.1f km  •  %d m  •  %d km/j",
+                "%.1f km  •  %d m  •  %d km/h",
                 cumKm[selectedIndex],
                 eleValues[selectedIndex].roundToInt(),
                 spdValues[selectedIndex].roundToInt()

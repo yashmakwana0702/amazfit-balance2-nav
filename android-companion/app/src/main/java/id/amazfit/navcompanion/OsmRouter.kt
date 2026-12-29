@@ -15,10 +15,10 @@ enum class VehicleMode(
     val valhallaCosting: String,
     val osrmProfile: String
 ) {
-    CAR("car", "Mobil", "Mobil", "auto", "driving"),
-    MOTORCYCLE("motorcycle", "Motor", "Motor", "motor_scooter", "driving"),
-    BIKE("bike", "Bersepeda", "Sepeda", "bicycle", "bike"),
-    WALK("walk", "Jalan Kaki", "Jalan", "pedestrian", "foot"),
+    CAR("car", "Car", "Car", "auto", "driving"),
+    MOTORCYCLE("motorcycle", "Motorbike", "Motorbike", "motor_scooter", "driving"),
+    BIKE("bike", "Cycling", "Cycle", "bicycle", "bike"),
+    WALK("walk", "Walking", "Walk", "pedestrian", "foot"),
     HIKE("hike", "Hiking / Trail", "Hiking", "pedestrian", "foot"),
     BUS("bus", "Bus", "Bus", "bus", "driving")
 }
@@ -120,9 +120,9 @@ object OsmRouter {
 
         if (results.isNotEmpty()) return results
 
-        // 2. Fallback to Nominatim (Indonesia first, then global if empty)
+        // 2. Fallback to Nominatim (India first, then global if empty)
         for (urlStr in listOf(
-            "https://nominatim.openstreetmap.org/search?format=json&limit=$limit&countrycodes=id&q=$encoded",
+            "https://nominatim.openstreetmap.org/search?format=json&limit=$limit&countrycodes=in&q=$encoded",
             "https://nominatim.openstreetmap.org/search?format=json&limit=$limit&q=$encoded"
         )) {
             var nomConn: HttpURLConnection? = null
@@ -163,7 +163,7 @@ object OsmRouter {
 
     /**
      * Fetches routes tailored to the selected VehicleMode (Car, Motorcycle avoid-tolls, Walk, Bus).
-     * Uses public Valhalla (FOSSGIS) first with Indonesian turn instructions & alternate routes,
+     * Uses public Valhalla (FOSSGIS) first with English turn instructions & alternate routes,
      * falling back automatically to OSRM if needed.
      */
     fun fetchRoutes(
@@ -204,11 +204,12 @@ object OsmRouter {
                     costingOptions.put("auto", opts)
                 }
                 VehicleMode.MOTORCYCLE -> {
-                    // Motor in Indonesia MUST avoid toll roads & expressways
+                    // India: two-wheelers are allowed on most national highways, including ones with
+                    // toll plazas, so tolls are neutral. The scooter profile still avoids expressways.
                     costingOptions.put(
                         "motor_scooter",
                         JSONObject().apply {
-                            put("use_tolls", 0.0)
+                            put("use_tolls", 0.5)
                             put("use_highways", 0.0)
                             put("use_primary", 0.7)
                             put("top_speed", 70)
@@ -283,7 +284,7 @@ object OsmRouter {
                     "directions_options",
                     JSONObject().apply {
                         put("units", "kilometers")
-                        put("language", "id-ID")
+                        put("language", "en-US")
                     }
                 )
             }
@@ -305,7 +306,12 @@ object OsmRouter {
 
             val out = mutableListOf<RouteResult>()
             root.optJSONObject("trip")?.let { trip ->
-                parseValhallaTrip(trip, mode, if (avoidTolls || mode == VehicleMode.MOTORCYCLE) "Tanpa Tol" else "Rute Utama")?.let {
+                val routeLabel = when {
+                    mode == VehicleMode.MOTORCYCLE -> "Avoids expressways"
+                    avoidTolls -> "No tolls"
+                    else -> "Main route"
+                }
+                parseValhallaTrip(trip, mode, routeLabel)?.let {
                     out.add(it)
                 }
             }
@@ -313,7 +319,7 @@ object OsmRouter {
             if (alts != null) {
                 for (i in 0 until alts.length()) {
                     val altTrip = alts.getJSONObject(i).optJSONObject("trip") ?: continue
-                    parseValhallaTrip(altTrip, mode, "Alternatif ${i + 1}")?.let { out.add(it) }
+                    parseValhallaTrip(altTrip, mode, "Alternative ${i + 1}")?.let { out.add(it) }
                 }
             }
             out
@@ -360,7 +366,7 @@ object OsmRouter {
                     // Avoid duplicate intermediate "arrive" steps except at the final leg
                     if (mappedMan == "arrive" && legIdx < legs.length() - 1) continue
                     val instruction = m.optString("instruction", "").ifBlank {
-                        buildIndonesianInstruction(mappedMan, street)
+                        buildInstruction(mappedMan, street)
                     }
                     steps.add(
                         NavStep(
@@ -447,7 +453,7 @@ object OsmRouter {
                         NavStep(
                             maneuver = maneuver,
                             streetName = street,
-                            instruction = buildIndonesianInstruction(maneuver, street),
+                            instruction = buildInstruction(maneuver, street),
                             location = pt,
                             shapeIndex = idx,
                             distanceMeters = s.optDouble("distance", 0.0),
@@ -463,7 +469,7 @@ object OsmRouter {
                 steps = steps,
                 totalDistanceMeters = route.getDouble("distance"),
                 totalDurationSeconds = route.getDouble("duration"),
-                summaryLabel = "Rute OSRM",
+                summaryLabel = "OSRM route",
                 engineUsed = "OSRM"
             )
         } catch (_: Exception) {
@@ -544,20 +550,20 @@ object OsmRouter {
         }
     }
 
-    fun buildIndonesianInstruction(maneuver: String, street: String): String {
+    fun buildInstruction(maneuver: String, street: String): String {
         val action = when (maneuver) {
-            "turn-left" -> "Belok kiri"
-            "turn-right" -> "Belok kanan"
-            "sharp-left" -> "Belok tajam ke kiri"
-            "sharp-right" -> "Belok tajam ke kanan"
-            "slight-left" -> "Ambil serong kiri"
-            "slight-right" -> "Ambil serong kanan"
-            "uturn" -> "Putar balik"
-            "roundabout" -> "Masuk bundaran"
-            "arrive" -> "Anda telah tiba di tujuan"
-            else -> "Lurus terus"
+            "turn-left" -> "Turn left"
+            "turn-right" -> "Turn right"
+            "sharp-left" -> "Turn sharp left"
+            "sharp-right" -> "Turn sharp right"
+            "slight-left" -> "Keep left"
+            "slight-right" -> "Keep right"
+            "uturn" -> "Make a U-turn"
+            "roundabout" -> "Enter the roundabout"
+            "arrive" -> "You have arrived at your destination"
+            else -> "Continue straight"
         }
-        return if (street.isNotBlank() && maneuver != "arrive") "$action ke $street" else action
+        return if (street.isNotBlank() && maneuver != "arrive") "$action onto $street" else action
     }
 
     fun bearingDegrees(from: GeoPoint, to: GeoPoint): Double {

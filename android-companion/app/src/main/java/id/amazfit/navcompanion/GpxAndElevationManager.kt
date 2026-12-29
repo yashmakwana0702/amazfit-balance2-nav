@@ -583,7 +583,7 @@ object GpxAndElevationManager {
             NavStep(
                 maneuver = "straight",
                 streetName = destLabel,
-                instruction = "Ikuti jalur menuju $destLabel",
+                instruction = "Follow the trail to $destLabel",
                 location = geom.first(),
                 shapeIndex = 0,
                 distanceMeters = 0.0,
@@ -605,10 +605,10 @@ object GpxAndElevationManager {
             var delta = (bOut - bIn + 540.0) % 360.0 - 180.0
             if (abs(delta) >= 42.0) {
                 val (maneuver, instr) = when {
-                    delta <= -120.0 -> "sharp-left" to "Belok tajam ke kiri"
-                    delta <= -42.0 -> "turn-left" to "Belok kiri mengikuti jalur"
-                    delta >= 120.0 -> "sharp-right" to "Belok tajam ke kanan"
-                    else -> "turn-right" to "Belok kanan mengikuti jalur"
+                    delta <= -120.0 -> "sharp-left" to "Sharp left"
+                    delta <= -42.0 -> "turn-left" to "Turn left along the trail"
+                    delta >= 120.0 -> "sharp-right" to "Sharp right"
+                    else -> "turn-right" to "Turn right along the trail"
                 }
                 val segDist = cum[i] - lastStepCum
                 steps.add(
@@ -631,7 +631,7 @@ object GpxAndElevationManager {
             NavStep(
                 maneuver = "arrive",
                 streetName = destLabel,
-                instruction = "Tiba di $destLabel",
+                instruction = "Arrive at $destLabel",
                 location = geom.last(),
                 shapeIndex = geom.lastIndex,
                 distanceMeters = finalSeg.coerceAtLeast(0.0),

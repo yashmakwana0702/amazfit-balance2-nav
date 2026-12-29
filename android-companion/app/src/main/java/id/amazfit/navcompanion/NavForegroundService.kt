@@ -18,7 +18,7 @@ class NavForegroundService : Service() {
         private const val CHANNEL_ID = "amazfit_nav_channel"
         private const val NOTIF_ID = 1001
 
-        fun start(context: Context, text: String = "Server navigasi aktif untuk Amazfit Balance 2") {
+        fun start(context: Context, text: String = "Navigation server running for your Amazfit") {
             val intent = Intent(context, NavForegroundService::class.java).apply {
                 putExtra("status_text", text)
             }
@@ -42,7 +42,7 @@ class NavForegroundService : Service() {
 
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
         val text = intent?.getStringExtra("status_text")
-            ?: "Server navigasi aktif untuk Amazfit Balance 2"
+            ?: "Navigation server running for your Amazfit"
         val notification = buildNotification(text)
 
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
@@ -66,7 +66,7 @@ class NavForegroundService : Service() {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
             val channel = NotificationChannel(
                 CHANNEL_ID,
-                "Navigasi Amazfit",
+                "Amazfit Navigation",
                 NotificationManager.IMPORTANCE_LOW
             )
             val nm = getSystemService(NotificationManager::class.java)
@@ -85,7 +85,7 @@ class NavForegroundService : Service() {
             PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
         )
         return NotificationCompat.Builder(this, CHANNEL_ID)
-            .setContentTitle("Amazfit Nav Aktif")
+            .setContentTitle("Amazfit Nav Running")
             .setContentText(contentText)
             .setSmallIcon(android.R.drawable.ic_menu_compass)
             .setContentIntent(pi)

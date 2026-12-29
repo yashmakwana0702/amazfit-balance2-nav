@@ -133,7 +133,7 @@ jobs:
           print(f"Total targets: {len(all_targets)}, Extracted: {len(extracted)}, Missing: {missing}")
           assert not missing, f"Missing targets: {missing}"
 
-          base_raw = "raw.githubusercontent.com/just-era/amazfit-balance2-nav/watch-builds/dist"
+          base_raw = f"raw.githubusercontent.com/{os.environ['GITHUB_REPOSITORY']}/watch-builds/dist"
           for target in sorted(extracted.keys()):
               url = f"zpkd1://{base_raw}/amazfit-nav-{target}.zpk"
               qr = qrcode.QRCode(

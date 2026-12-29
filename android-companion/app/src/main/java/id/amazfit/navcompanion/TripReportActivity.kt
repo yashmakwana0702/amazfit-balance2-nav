@@ -58,9 +58,9 @@ class TripReportActivity : AppCompatActivity() {
             contentResolver.openOutputStream(uri)?.use { out ->
                 out.write(xml.toByteArray(Charsets.UTF_8))
             }
-            Toast.makeText(this, "✅ File .gpx berhasil disimpan!", Toast.LENGTH_LONG).show()
+            Toast.makeText(this, "✅ GPX file saved!", Toast.LENGTH_LONG).show()
         } catch (_: Exception) {
-            Toast.makeText(this, "Gagal menyimpan file .gpx", Toast.LENGTH_SHORT).show()
+            Toast.makeText(this, "Could not save the GPX file", Toast.LENGTH_SHORT).show()
         }
     }
 
@@ -100,14 +100,14 @@ class TripReportActivity : AppCompatActivity() {
         interactiveChartView.setTripRecord(rec)
 
         tvReportTitle.text = rec.title
-        val dateStr = SimpleDateFormat("dd MMM yyyy • HH:mm", Locale("id", "ID")).format(Date(rec.endTimeMs))
+        val dateStr = SimpleDateFormat("dd MMM yyyy • HH:mm", Locale.ENGLISH).format(Date(rec.endTimeMs))
         val distStr = formatDist(rec.distanceMeters)
         tvReportSubtitle.text = "${rec.modeLabel} • $distStr • $dateStr"
 
         findViewById<TextView>(R.id.tvStatDist).text = distStr
         findViewById<TextView>(R.id.tvStatClimb).text = "+${rec.climbMeters} m"
         findViewById<TextView>(R.id.tvStatDuration).text = TripHistoryManager.formatCompactDuration(rec.durationSeconds)
-        findViewById<TextView>(R.id.tvStatMaxSpeed).text = "${rec.maxSpeedKmh} km/j"
+        findViewById<TextView>(R.id.tvStatMaxSpeed).text = "${rec.maxSpeedKmh} km/h"
 
         populateSplitsTab(rec)
         populateBadgesTab(rec)
@@ -165,9 +165,9 @@ class TripReportActivity : AppCompatActivity() {
                 setSelection(rec.title.length)
             }
             AlertDialog.Builder(this)
-                .setTitle("Ubah Judul Perjalanan")
+                .setTitle("Rename Trip")
                 .setView(input)
-                .setPositiveButton("Simpan") { _, _ ->
+                .setPositiveButton("Save") { _, _ ->
                     val updated = input.text.toString().trim()
                     if (updated.isNotBlank()) {
                         currentRecord = rec.copy(title = updated)
@@ -177,7 +177,7 @@ class TripReportActivity : AppCompatActivity() {
                         }
                     }
                 }
-                .setNegativeButton("Batal", null)
+                .setNegativeButton("Cancel", null)
                 .show()
         }
 
@@ -199,7 +199,7 @@ class TripReportActivity : AppCompatActivity() {
             val rec = currentRecord ?: return@setOnClickListener
             val xml = TripRecorder.exportPointsToGpx(rec.points, rec.title)
             if (xml == null) {
-                Toast.makeText(this, "Data GPS tidak cukup untuk ekspor GPX", Toast.LENGTH_SHORT).show()
+                Toast.makeText(this, "Not enough GPS data to export GPX", Toast.LENGTH_SHORT).show()
                 return@setOnClickListener
             }
             pendingGpxXml = xml
@@ -207,7 +207,7 @@ class TripReportActivity : AppCompatActivity() {
             try {
                 gpxExportLauncher.launch(safeName)
             } catch (_: Exception) {
-                Toast.makeText(this, "Tidak dapat membuka dialog simpan GPX", Toast.LENGTH_SHORT).show()
+                Toast.makeText(this, "Could not open the GPX save dialog", Toast.LENGTH_SHORT).show()
             }
         }
     }
@@ -243,7 +243,7 @@ class TripReportActivity : AppCompatActivity() {
         val ds = resources.displayMetrics.density
         if (splits.isEmpty()) {
             val tv = TextView(this).apply {
-                text = "Belum ada data split per kilometer."
+                text = "No per-kilometre splits yet."
                 setTextColor(Color.parseColor("#94A3B8"))
                 setPadding(0, (16 * ds).roundToInt(), 0, (16 * ds).roundToInt())
             }
@@ -276,7 +276,7 @@ class TripReportActivity : AppCompatActivity() {
                 }
             }
             val tvMeta = TextView(this).apply {
-                text = String.format(Locale.US, "%.1f km/j • %s • +%d m", s.avgSpeedKmh, TripHistoryManager.formatCompactDuration(s.durationSeconds), s.climbMeters)
+                text = String.format(Locale.US, "%.1f km/h • %s • +%d m", s.avgSpeedKmh, TripHistoryManager.formatCompactDuration(s.durationSeconds), s.climbMeters)
                 setTextColor(Color.parseColor("#CBD5E1"))
                 textSize = 11.5f
             }

@@ -9,7 +9,7 @@ import java.util.regex.Pattern
 data class ResolvedMapsTarget(
     val location: GeoPoint? = null,
     val fallbackQuery: String? = null,
-    val label: String = "Lokasi Google Maps"
+    val label: String = "Google Maps location"
 )
 
 /**
@@ -49,7 +49,7 @@ object GoogleMapsLinkResolver {
         val rawM = RAW_COORD_REGEX.matcher(text)
         if (rawM.matches()) {
             val pt = safePoint(rawM.group(1), rawM.group(2))
-            if (pt != null) return ResolvedMapsTarget(location = pt, label = "Koordinat ${fmt(pt)}")
+            if (pt != null) return ResolvedMapsTarget(location = pt, label = "Coordinates ${fmt(pt)}")
         }
 
         // 2. geo:lat,lon URI
@@ -58,7 +58,7 @@ object GoogleMapsLinkResolver {
             val pt = safePoint(geoM.group(1), geoM.group(2))
             val qLabel = extractQueryLabel(text)
             if (pt != null) {
-                return ResolvedMapsTarget(location = pt, label = qLabel ?: "Pin Lokasi (${fmt(pt)})")
+                return ResolvedMapsTarget(location = pt, label = qLabel ?: "Location pin (${fmt(pt)})")
             }
         }
 
@@ -84,7 +84,7 @@ object GoogleMapsLinkResolver {
             if (pt != null) lastPin = pt
         }
         if (lastPin != null) {
-            return ResolvedMapsTarget(location = lastPin, label = placeLabel ?: "Pin Google Maps")
+            return ResolvedMapsTarget(location = lastPin, label = placeLabel ?: "Google Maps pin")
         }
 
         // 5. Priority 2: Query parameter coordinates ?q=lat,lon / ?ll=lat,lon
@@ -92,7 +92,7 @@ object GoogleMapsLinkResolver {
         if (qCoordM.find()) {
             val pt = safePoint(qCoordM.group(1), qCoordM.group(2))
             if (pt != null) {
-                return ResolvedMapsTarget(location = pt, label = placeLabel ?: "Lokasi Google Maps")
+                return ResolvedMapsTarget(location = pt, label = placeLabel ?: "Google Maps location")
             }
         }
 
@@ -101,7 +101,7 @@ object GoogleMapsLinkResolver {
         if (atM.find()) {
             val pt = safePoint(atM.group(1), atM.group(2))
             if (pt != null) {
-                return ResolvedMapsTarget(location = pt, label = placeLabel ?: "Lokasi Google Maps")
+                return ResolvedMapsTarget(location = pt, label = placeLabel ?: "Google Maps location")
             }
         }
 

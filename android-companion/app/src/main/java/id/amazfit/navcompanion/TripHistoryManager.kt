@@ -121,8 +121,8 @@ object TripHistoryManager {
                 out.add(
                     TripRecord(
                         id = obj.optString("id", "trip_$i"),
-                        title = obj.optString("title", "Perjalanan"),
-                        modeLabel = obj.optString("mode", "Navigasi"),
+                        title = obj.optString("title", "Trip"),
+                        modeLabel = obj.optString("mode", "Navigation"),
                         startTimeMs = obj.optLong("startMs", 0L),
                         endTimeMs = obj.optLong("endMs", 0L),
                         distanceMeters = obj.optDouble("distM", 0.0),
@@ -262,9 +262,9 @@ object TripHistoryManager {
             badges.add(
                 TripBadge(
                     icon = "🏔️",
-                    title = "Puncak Tertinggi",
-                    value = "${record.maxElevationM.roundToInt()} mdpl",
-                    subtitle = "Rentang ${record.minElevationM.roundToInt()}–${record.maxElevationM.roundToInt()} m",
+                    title = "Highest Point",
+                    value = "${record.maxElevationM.roundToInt()} m",
+                    subtitle = "Range ${record.minElevationM.roundToInt()}–${record.maxElevationM.roundToInt()} m",
                     accentColorHex = "#FF7043"
                 )
             )
@@ -273,19 +273,19 @@ object TripHistoryManager {
             TripBadge(
                 icon = "⚡",
                 title = "Top Speed",
-                value = "${record.maxSpeedKmh} km/j",
-                subtitle = String.format("Rata-rata %.1f km/j", record.avgSpeedKmh),
+                value = "${record.maxSpeedKmh} km/h",
+                subtitle = String.format("Average %.1f km/h", record.avgSpeedKmh),
                 accentColorHex = "#00E5FF"
             )
         )
         if (record.climbMeters > 10 || record.maxGradientPct > 2) {
-            val gradLabel = if (record.maxGradientPct > 0) "${record.maxGradientPct}% Curam" else "+${record.climbMeters} m"
+            val gradLabel = if (record.maxGradientPct > 0) "${record.maxGradientPct}% Steep" else "+${record.climbMeters} m"
             badges.add(
                 TripBadge(
                     icon = "🔥",
-                    title = "Tanjakan Tercuram",
+                    title = "Steepest Climb",
                     value = gradLabel,
-                    subtitle = "Total nanjak +${record.climbMeters} m • Turun -${record.descentMeters} m",
+                    subtitle = "Total climb +${record.climbMeters} m • Descent -${record.descentMeters} m",
                     accentColorHex = "#FFB300"
                 )
             )
@@ -298,9 +298,9 @@ object TripHistoryManager {
         badges.add(
             TripBadge(
                 icon = "⏱️",
-                title = "Efisiensi Gerak",
+                title = "Moving Efficiency",
                 value = "$efficiencyPct%",
-                subtitle = "Bergerak ${formatCompactDuration(record.movingSeconds)} dari ${formatCompactDuration(record.durationSeconds)}",
+                subtitle = "Moving ${formatCompactDuration(record.movingSeconds)} of ${formatCompactDuration(record.durationSeconds)}",
                 accentColorHex = "#00E676"
             )
         )
@@ -313,7 +313,7 @@ object TripHistoryManager {
         val m = (s % 3600L) / 60L
         val sec = s % 60L
         return when {
-            h > 0L -> String.format("%dj %02dm", h, m)
+            h > 0L -> String.format("%dh %02dm", h, m)
             m > 0L -> String.format("%dm %02ds", m, sec)
             else -> "${sec}s"
         }
@@ -345,8 +345,8 @@ object TripHistoryManager {
         }
         return TripRecord(
             id = "demo_bromo_3d",
-            title = "Touring Puncak Bromo (Demo 3D)",
-            modeLabel = "Motor",
+            title = "Mount Bromo Tour (3D Demo)",
+            modeLabel = "Motorbike",
             startTimeMs = startMs,
             endTimeMs = now,
             distanceMeters = 18420.0,

@@ -424,7 +424,7 @@ class Trip3DTerrainView @JvmOverloads constructor(
         if (pts.size < 2) {
             textPaint.textSize = 15f * densityScale
             textPaint.textAlign = Paint.Align.CENTER
-            canvas.drawText("Belum ada data jejak GPS", w * 0.5f, h * 0.5f, textPaint)
+            canvas.drawText("No GPS track data yet", w * 0.5f, h * 0.5f, textPaint)
             return
         }
 
@@ -532,7 +532,7 @@ class Trip3DTerrainView @JvmOverloads constructor(
             val km = cumKm.getOrElse(selectedIndex) { 0f }
             val ele = pointEleM.getOrElse(selectedIndex) { 0f }.roundToInt()
             val spd = pointSpeedKmh.getOrElse(selectedIndex) { 0f }.roundToInt()
-            val tipText = String.format("KM %.1f • %d m • %d km/j", km, ele, spd)
+            val tipText = String.format("KM %.1f • %d m • %d km/h", km, ele, spd)
             textPaint.color = Color.WHITE
             textPaint.textSize = 11.5f * densityScale
             textPaint.textAlign = Paint.Align.CENTER
@@ -801,10 +801,10 @@ class Trip3DTerrainView @JvmOverloads constructor(
         }
         val elevStr = "+${rec.climbMeters} M"
         val durStr = TripHistoryManager.formatCompactDuration(rec.durationSeconds)
-        val spdStr = "${rec.maxSpeedKmh} KM/J"
+        val spdStr = "${rec.maxSpeedKmh} KM/H"
 
         val items = listOf(
-            Pair(distStr, "JARAK"),
+            Pair(distStr, "DISTANCE"),
             Pair(elevStr, "ELEVASI"),
             Pair(durStr, "DURASI"),
             Pair(spdStr, "TOP SPEED")

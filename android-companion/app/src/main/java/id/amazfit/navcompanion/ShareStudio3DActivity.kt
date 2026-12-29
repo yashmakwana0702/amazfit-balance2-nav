@@ -109,7 +109,7 @@ class ShareStudio3DActivity : AppCompatActivity() {
             try {
                 photoPickerLauncher.launch("image/*")
             } catch (_: Exception) {
-                Toast.makeText(this, "Tidak dapat membuka galeri foto", Toast.LENGTH_SHORT).show()
+                Toast.makeText(this, "Could not open the photo gallery", Toast.LENGTH_SHORT).show()
             }
         }
 
@@ -137,10 +137,10 @@ class ShareStudio3DActivity : AppCompatActivity() {
     }
 
     private fun updateChipsUI() {
-        chipToggle3D.text = if (show3D) "✓ Sudut 3D" else "Sudut 2D"
+        chipToggle3D.text = if (show3D) "✓ 3D angle" else "2D angle"
         chipToggle3D.setTextColor(if (show3D) Color.parseColor("#FF8A65") else Color.parseColor("#94A3B8"))
 
-        chipToggleCurtain.text = if (showCurtain) "✓ Tirai Elevasi" else "Tirai Elevasi"
+        chipToggleCurtain.text = if (showCurtain) "✓ Elevation curtain" else "Elevation curtain"
         chipToggleCurtain.setTextColor(if (showCurtain) Color.parseColor("#FF8A65") else Color.parseColor("#94A3B8"))
 
         chipToggleStats.text = if (showStats) "✓ Stats" else "Stats"
@@ -184,7 +184,7 @@ class ShareStudio3DActivity : AppCompatActivity() {
                     return@runOnUiThread
                 }
                 if (decoded == null) {
-                    Toast.makeText(this, "Gagal membaca foto dari galeri", Toast.LENGTH_SHORT).show()
+                    Toast.makeText(this, "Could not read the photo from the gallery", Toast.LENGTH_SHORT).show()
                     return@runOnUiThread
                 }
                 val old = loadedPhotoBitmap
@@ -199,11 +199,11 @@ class ShareStudio3DActivity : AppCompatActivity() {
     }
 
     private fun shareRenderedCard() {
-        Toast.makeText(this, "Menyiapkan kartu 3D HD (1080×1920)...", Toast.LENGTH_SHORT).show()
+        Toast.makeText(this, "Preparing the HD 3D card (1080×1920)...", Toast.LENGTH_SHORT).show()
         val bmp = try {
             preview3D.renderShareCardBitmap()
         } catch (_: Exception) {
-            Toast.makeText(this, "Gagal merender kartu 3D", Toast.LENGTH_SHORT).show()
+            Toast.makeText(this, "Could not render the 3D card", Toast.LENGTH_SHORT).show()
             return
         }
         thread {
@@ -224,19 +224,19 @@ class ShareStudio3DActivity : AppCompatActivity() {
             runOnUiThread {
                 if (isFinishing || isDestroyed) return@runOnUiThread
                 if (outUri == null) {
-                    Toast.makeText(this, "Gagal menyimpan gambar share card", Toast.LENGTH_SHORT).show()
+                    Toast.makeText(this, "Could not save the share card image", Toast.LENGTH_SHORT).show()
                     return@runOnUiThread
                 }
                 val shareIntent = Intent(Intent.ACTION_SEND).apply {
                     type = "image/png"
                     putExtra(Intent.EXTRA_STREAM, outUri)
-                    putExtra(Intent.EXTRA_TEXT, "Rekaman perjalanan 3D via Amazfit Nav 🧭🏔️")
+                    putExtra(Intent.EXTRA_TEXT, "3D trip recording via Amazfit Nav 🧭🏔️")
                     addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
                 }
                 try {
-                    startActivity(Intent.createChooser(shareIntent, "Bagikan Kartu 3D ke..."))
+                    startActivity(Intent.createChooser(shareIntent, "Share 3D Card to..."))
                 } catch (_: Exception) {
-                    Toast.makeText(this, "Tidak ada aplikasi untuk membagikan gambar", Toast.LENGTH_SHORT).show()
+                    Toast.makeText(this, "No app available to share the image", Toast.LENGTH_SHORT).show()
                 }
             }
         }
